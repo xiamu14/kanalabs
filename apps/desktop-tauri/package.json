@@ -1,0 +1,5 @@
+{
+  "name": "@kanalabs/desktop-tauri",
+  "private": true,
+  "type": "module"
+}
