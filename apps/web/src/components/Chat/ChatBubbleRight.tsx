@@ -10,7 +10,7 @@ export default function ChatBubbleRight({
 }) {
   return (
     <div className="chat-bubble chat-bubble__right w-full flex flex-row-reverse justify-start items-start gap-5">
-      <Avatar>
+      <Avatar size="sm">
         <Avatar.Image
           alt="John Doe"
           src="https://img.heroui.chat/image/avatar?w=400&h=400&u=3"

@@ -9,11 +9,11 @@
   --accent: #f15024;
 }
 
-#chat-messages {
+.scrollbar-hide {
   scrollbar-width: none;
 }
 
-#chat-messages::-webkit-scrollbar {
+.scrollbar-hide::-webkit-scrollbar {
   width: 0;
   height: 0;
 }

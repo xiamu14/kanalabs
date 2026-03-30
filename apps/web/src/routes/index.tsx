@@ -10,14 +10,17 @@ import ChatBubbleExample from "@/components/Chat/ChatBubbleExample";
 import ChatBubbleMusicPlay from "@/components/Chat/ChatBubbleMusicPlay";
 import ChatBubbleVideoPlay from "@/components/Chat/ChatBubbleVideoPlay";
 import ChatBubbleMD from "@/components/Chat/ChatBubbleMD";
-import { SearchField } from "@heroui/react";
+
+import ChatHistoryItem from "@/components/Chat/ChatHistoryItem";
+import { ListBox, SearchField } from "@heroui/react";
+import ChatRecordLift from "@/components/Chat/ChatRecordLift";
 
 export const Route = createFileRoute("/")({ component: App });
 
 function App() {
   return (
     <main className="page-wrap p-0 m-0 overflow-hidden flex h-dvh bg-white">
-      <div id="sidebar-wrapper" className="w-60 md:w-64">
+      <div id="sidebar-wrapper" className="w-50 md:w-60">
         <div className="sidebar-content w-full px-5 py-5 flex flex-col items-center">
           <SidebarHeader />
           <div className="w-full h-4"></div>
@@ -27,13 +30,10 @@ function App() {
       <div id="divider" className="w-px bg-gray-200 h-full"></div>
       <div
         id="external chat-history"
-        className="w-60 md:w-64 h-full px-4 pt-18 pb-10 flex flex-row justify-center items-start"
+        className="w-60 md:w-70 h-full  py-10 pt-5 flex flex-col justify-center items-start"
       >
-        <div className="w-full">
-          <SearchField
-            name="search"
-            // className={"outline-none [scrollbar-width:none] focus:outline-none"}
-          >
+        <div className="w-full px-4">
+          <SearchField name="search">
             <SearchField.Group
               className={
                 "rounded-2xl border border-solid border-[#e9e9e9] gap-2 py-2  shadow-none"
@@ -48,6 +48,33 @@ function App() {
             </SearchField.Group>
           </SearchField>
         </div>
+        <div className="w-full bg-gray-200 h-px my-4"></div>
+        <div className="w-full flex-1 overflow-y-auto px-2">
+          <ListBox
+            aria-label="Users"
+            className="w-full gap-2"
+            selectionMode="single"
+          >
+            <ChatHistoryItem
+              id="1"
+              textValue="You known AI Agent?"
+              color="bg-amber-400"
+              createdAt="3天"
+            />
+            <ChatHistoryItem
+              id="2"
+              textValue="Are you an AI agent?"
+              color="bg-blue-400"
+              createdAt="1周"
+            />
+            <ChatHistoryItem
+              id="3"
+              textValue="Give me a soft music?"
+              color="bg-green-400"
+              createdAt="1天"
+            />
+          </ListBox>
+        </div>
       </div>
       <div id="divider" className="w-px bg-gray-200 h-full"></div>
 
@@ -57,41 +84,48 @@ function App() {
       >
         <div
           id="chat-messages"
-          className="w-full min-h-0 flex-1 overflow-y-auto flex flex-col gap-5"
+          className="w-full min-h-0 flex-1 flex flex-col gap-5"
         >
-          <ChatBubbleRight
-            text="Lorem ipsum dolor sit amet consectetur. Sed arcu donec id aliquam dolor sed amet faucibus etiam."
-            time="19:01"
-          />
-          <ChatBubbleLeft time="19:12">
-            <ChatBubbleExample />
-          </ChatBubbleLeft>
-          <ChatBubbleRight
-            text="Find a soothing piece of music."
-            time="20:01"
-          />
-          <ChatBubbleLeft time="20:10">
-            <ChatBubbleMusicPlay />
-          </ChatBubbleLeft>
-          <ChatBubbleRight text="I want watch a movie." time="21:01" />
-          <ChatBubbleLeft time="21:10">
-            <ChatBubbleVideoPlay />
-          </ChatBubbleLeft>
-          <ChatBubbleRight text="I want watch a movie." time="06:31" />
-          <ChatBubbleLeft time="06:35" copyable>
-            <ChatBubbleMD
-              markdown={`# Title
+          <div className="w-full h-full flex justify-between">
+            <div className="w-[80%] shrink-0 h-full flex flex-col gap-5 overflow-y-auto scrollbar-hide">
+              <ChatBubbleRight
+                text="Lorem ipsum dolor sit amet consectetur. Sed arcu donec id aliquam dolor sed amet faucibus etiam."
+                time="19:01"
+              />
+              <ChatBubbleLeft time="19:12">
+                <ChatBubbleExample />
+              </ChatBubbleLeft>
+              <ChatBubbleRight
+                text="Find a soothing piece of music."
+                time="20:01"
+              />
+              <ChatBubbleLeft time="20:10">
+                <ChatBubbleMusicPlay />
+              </ChatBubbleLeft>
+              <ChatBubbleRight text="I want watch a movie." time="21:01" />
+              <ChatBubbleLeft time="21:10">
+                <ChatBubbleVideoPlay />
+              </ChatBubbleLeft>
+              <ChatBubbleRight text="I want watch a movie." time="06:31" />
+              <ChatBubbleLeft time="06:35" copyable>
+                <ChatBubbleMD
+                  markdown={`# Title
 
-## H2
+    ## H2
 
-This is a **markdown** message. I'm your friend to help your life.
+    This is a **markdown** message. I'm your friend to help your life.
 
-- item 1
-- item 2
+    - item 1
+    - item 2
 
-\`inline code\``}
-            />
-          </ChatBubbleLeft>
+    \`inline code\``}
+                />
+              </ChatBubbleLeft>
+            </div>
+            <div className="w-[20%] h-full">
+              <ChatRecordLift />
+            </div>
+          </div>
         </div>
         <ChatInput />
       </div>
