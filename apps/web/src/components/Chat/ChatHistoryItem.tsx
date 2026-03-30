@@ -14,7 +14,7 @@ export default function ChatHistoryItem({
   return (
     <ListBox.Item id={id} textValue={textValue} className="items-stretch py-0">
       <div className="flex w-full items-stretch gap-2 py-2">
-        <div className="w-1 py-px">
+        <div className="w-1 py-px hidden">
           <div className={`w-full h-full rounded-full ${color}/50`}></div>
         </div>
         <Label className="text-md flex-1 self-center">{textValue}</Label>

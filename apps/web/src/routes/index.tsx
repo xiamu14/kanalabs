@@ -12,7 +12,7 @@ import ChatBubbleVideoPlay from "@/components/Chat/ChatBubbleVideoPlay";
 import ChatBubbleMD from "@/components/Chat/ChatBubbleMD";
 
 import ChatHistoryItem from "@/components/Chat/ChatHistoryItem";
-import { ListBox, SearchField } from "@heroui/react";
+import { Avatar, Label, ListBox, SearchField } from "@heroui/react";
 import ChatRecordLift from "@/components/Chat/ChatRecordLift";
 
 export const Route = createFileRoute("/")({ component: App });
@@ -21,16 +21,27 @@ function App() {
   return (
     <main className="page-wrap p-0 m-0 overflow-hidden flex h-dvh bg-white">
       <div id="sidebar-wrapper" className="w-50 md:w-60">
-        <div className="sidebar-content w-full px-5 py-5 flex flex-col items-center">
+        <div className="sidebar-content h-full w-full px-5 py-5 pb-10 flex flex-col items-center">
           <SidebarHeader />
           <div className="w-full h-4"></div>
           <SidebarItems />
+          <div className="flex-1 w-full"></div>
+          <div className="w-full flex justify-start items-center gap-3 px-4 cursor-pointer">
+            <Avatar size="sm">
+              <Avatar.Image
+                alt="John Doe"
+                src="https://img.heroui.chat/image/avatar?w=400&h=400&u=3"
+              />
+              <Avatar.Fallback>JD</Avatar.Fallback>
+            </Avatar>
+            <Label>JD</Label>
+          </div>
         </div>
       </div>
       <div id="divider" className="w-px bg-gray-200 h-full"></div>
       <div
         id="external chat-history"
-        className="w-60 md:w-70 h-full  py-10 pt-5 flex flex-col justify-center items-start"
+        className="w-60 md:w-64 h-full  py-10 pt-5 flex flex-col justify-center items-start"
       >
         <div className="w-full px-4">
           <SearchField name="search">
@@ -87,7 +98,7 @@ function App() {
           className="w-full min-h-0 flex-1 flex flex-col gap-5"
         >
           <div className="w-full h-full flex justify-between">
-            <div className="w-[80%] shrink-0 h-full flex flex-col gap-5 overflow-y-auto scrollbar-hide">
+            <div className="w-[80%] shrink-0 h-full flex flex-col gap-4 overflow-y-auto scrollbar-hide">
               <ChatBubbleRight
                 text="Lorem ipsum dolor sit amet consectetur. Sed arcu donec id aliquam dolor sed amet faucibus etiam."
                 time="19:01"

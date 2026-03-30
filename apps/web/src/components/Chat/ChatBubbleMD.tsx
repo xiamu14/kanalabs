@@ -26,7 +26,7 @@ export default function ChatBubbleMD({
     >
       <Card.Content className="">
         <div
-          className="prose prose-sm max-w-none text-black prose-headings:mt-0 prose-headings:mb-2 prose-p:my-0 prose-blockquote:my-0 prose-blockquote:border-l-[#e9e9e9] prose-blockquote:text-black/70 prose-ul:my-0 prose-ol:my-0 prose-li:my-1 prose-pre:my-0 prose-pre:rounded-2xl prose-pre:bg-[#f5f5f5] prose-pre:px-4 prose-pre:py-3 prose-code:rounded prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.9em] prose-code:text-black prose-a:text-(--accent) prose-strong:text-black [&_pre_code]:bg-transparent [&_pre_code]:p-0"
+          className="prose prose-sm max-w-none text-black prose-headings:mt-0 prose-headings:mb-2 prose-p:my-0 prose-blockquote:my-0 prose-blockquote:border-l-[#e9e9e9] prose-blockquote:text-black/70 prose-ul:my-0 prose-ol:my-0 prose-li:my-1 prose-pre:my-0 prose-pre:rounded-2xl prose-pre:bg-white prose-pre:px-4 prose-pre:py-3 prose-code:rounded prose-code:bg-white prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.9em] prose-code:text-black prose-a:text-(--accent) prose-strong:text-black [&_pre_code]:bg-transparent [&_pre_code]:p-0"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </Card.Content>

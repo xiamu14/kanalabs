@@ -9,7 +9,7 @@ export default function ChatBubbleRight({
   time: string;
 }) {
   return (
-    <div className="chat-bubble chat-bubble__right w-full flex flex-row-reverse justify-start items-start gap-5">
+    <div className="chat-bubble chat-bubble__right w-full flex flex-row-reverse justify-start items-start gap-3">
       <Avatar size="sm">
         <Avatar.Image
           alt="John Doe"
@@ -17,7 +17,7 @@ export default function ChatBubbleRight({
         />
         <Avatar.Fallback>JD</Avatar.Fallback>
       </Avatar>
-      <div className="chat-message w-[calc(100%-120px)] flex flex-col gap-2 justify-end items-end">
+      <div className="chat-message w-[calc(100%-88px)] flex flex-col gap-2 justify-end items-end">
         <Card className="max-w-full items-stretch md:flex-row border border-solid border-[#e9e9e9] shadow-none">
           <div className="flex flex-1 flex-col gap-3">
             <Card.Header className="gap-1">

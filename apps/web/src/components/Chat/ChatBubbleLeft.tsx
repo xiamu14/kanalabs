@@ -8,7 +8,7 @@ export default function ChatBubbleLeft({
   copyable = false,
 }: React.PropsWithChildren<{ time: string; copyable?: boolean }>) {
   return (
-    <div className="chat-bubble chat-bubble__left w-full flex flex-row justify-start items-start gap-5">
+    <div className="chat-bubble chat-bubble__left w-full flex flex-row justify-start items-start gap-3">
       <Avatar size="sm">
         <Avatar.Image
           alt="Blue"
@@ -16,7 +16,7 @@ export default function ChatBubbleLeft({
         />
         <Avatar.Fallback>B</Avatar.Fallback>
       </Avatar>
-      <div className="chat-message flex flex-col gap-2 w-[calc(100%-120px)]">
+      <div className="chat-message flex flex-col gap-2 w-[calc(100%-88px)]">
         {children}
         <div className="w-full gap-1 flex flex-start items-center">
           <p className="text-gray-300 text-sm">{time}</p>
